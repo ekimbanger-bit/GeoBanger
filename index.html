@@ -3,493 +3,503 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#081321">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07111f">
 <title>GeoBanger | Ekim Banger 2026</title>
 
 <style>
 :root {
   color-scheme: dark;
-  --bg:#081321;
-  --panel:#112238;
-  --panel2:#172d45;
-  --text:#edf4ff;
-  --muted:#9db0c8;
-  --blue:#54b9ff;
-  --green:#45d6a0;
-  --yellow:#ffd166;
+  --bg:#07111f;
+  --panel:#10243a;
+  --line:#24415e;
+  --blue:#65d9ff;
+  --muted:#9db4ce;
+  --green:#65e6a5;
+  --yellow:#ffc66d;
   --red:#ff7777;
-  --border:#29415d;
 }
-* { box-sizing:border-box; }
+* { box-sizing:border-box }
 body {
   margin:0;
   background:var(--bg);
-  color:var(--text);
-  font-family:Arial,Helvetica,sans-serif;
+  color:#e8f1ff;
+  font-family:Arial,sans-serif;
 }
 header {
-  padding:25px 16px 20px;
-  text-align:center;
-  background:linear-gradient(135deg,#102b48,#081321);
-  border-bottom:1px solid var(--border);
+  padding:25px 18px;
+  background:#0c1b2e;
+  border-bottom:1px solid var(--line);
 }
-header h1 {
-  margin:0;
-  font-size:30px;
-  letter-spacing:2px;
-  color:var(--blue);
-}
-header p { color:var(--muted); margin:9px 0 0; }
-main { max-width:1100px; margin:auto; padding:18px; }
-.section-title {
-  font-size:19px;
-  margin:24px 0 13px;
-}
+h1 { margin:0;color:var(--blue);font-size:29px }
+header p { color:var(--muted);margin:8px 0 0 }
+main { max-width:1100px;margin:auto;padding:18px }
+h2 { font-size:19px;color:var(--blue);margin:27px 0 12px }
 .grid {
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
   gap:12px;
 }
 .card {
   background:var(--panel);
-  border:1px solid var(--border);
+  border:1px solid var(--line);
   border-radius:13px;
   padding:16px;
-  min-width:0;
+  min-height:112px;
 }
-.card h3 {
-  font-size:14px;
-  color:var(--muted);
-  font-weight:normal;
-  margin:0 0 12px;
-}
-.value {
-  font-size:32px;
-  font-weight:bold;
-  min-height:39px;
-  overflow-wrap:anywhere;
-}
-.unit { font-size:13px; color:var(--muted); }
+.name { font-size:13px;color:var(--muted) }
+.value { font-size:27px;font-weight:bold;margin-top:13px }
+.unit { font-size:12px;color:var(--muted) }
 .status {
-  margin-top:10px;
-  font-size:12px;
-  line-height:1.5;
-  color:var(--muted);
+  font-size:11px;
+  color:var(--yellow);
+  margin-top:9px;
   overflow-wrap:anywhere;
 }
-.good { color:var(--green); }
-.warning { color:var(--yellow); }
-.error { color:var(--red); }
+.good { color:var(--green) }
+.bad { color:var(--red) }
 button {
-  background:#17466b;
+  background:#147ca5;
   color:white;
-  border:1px solid #3976a5;
-  padding:11px 17px;
-  border-radius:8px;
-  cursor:pointer;
-  font-size:14px;
-}
-button:active { opacity:.7; }
-.toolbar {
-  display:flex;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:12px;
-  margin:15px 0;
-}
-#earthquakes { display:grid; gap:8px; }
-.quake {
-  padding:12px;
+  border:0;
   border-radius:9px;
-  background:var(--panel);
-  border:1px solid var(--border);
+  padding:12px 15px;
+  font-size:14px;
+  margin:4px 4px 4px 0;
+}
+button:active { opacity:.7 }
+.toolbar { margin:12px 0 }
+.quake {
+  padding:12px 0;
+  border-bottom:1px solid var(--line);
   font-size:13px;
   line-height:1.5;
 }
-.quake strong { color:var(--yellow); }
+.quake:last-child { border:0 }
 footer {
-  border-top:1px solid var(--border);
-  margin-top:28px;
-  padding:20px 5px;
-  color:var(--muted);
+  color:#8199b4;
   font-size:12px;
+  padding:25px 0;
   line-height:1.7;
 }
-a { color:var(--blue); }
 </style>
 </head>
 
 <body>
-
 <header>
   <h1>GeoBanger</h1>
-  <p>Ekim Banger 2026</p>
-  <p>Uzay Havası · Jeomanyetik Alan · İyonosfer · Depremler</p>
+  <p>Ekim Banger 2026 · Uzay Havası ve Jeomanyetik İzleme</p>
 </header>
 
 <main>
 
-  <div class="toolbar">
-    <button onclick="refreshAll()">↻ Verileri Yenile</button>
-    <span id="systemStatus" class="status">Veriler bekleniyor...</span>
-  </div>
+<div class="toolbar">
+  <button onclick="refreshAll()">↻ Verileri Yenile</button>
+  <button onclick="enableSound()">♫ Sesli Alarmı Aç</button>
+  <button onclick="requestNotifications()">♧ Bildirim İzni</button>
+</div>
 
-  <h2 class="section-title">☀️ Uzay Havası</h2>
+<h2>☀️ Uzay Havası</h2>
 
-  <div class="grid">
+<div class="grid">
 
-    <div class="card">
-      <h3>Gezegen Kp</h3>
-      <div class="value" id="kp">--</div>
-      <div class="unit">0–9</div>
-      <div class="status" id="kpStatus">Veri bekleniyor</div>
-    </div>
-
-    <div class="card">
-      <h3>IMF Bz (GSM)</h3>
-      <div class="value" id="bz">--</div>
-      <div class="unit">nT</div>
-      <div class="status" id="bzStatus">Veri bekleniyor</div>
-    </div>
-
-    <div class="card">
-      <h3>Güneş Rüzgârı</h3>
-      <div class="value" id="speed">--</div>
-      <div class="unit">km/s</div>
-      <div class="status" id="speedStatus">Veri bekleniyor</div>
-    </div>
-
-    <div class="card">
-      <h3>F10.7</h3>
-      <div class="value" id="f107">--</div>
-      <div class="unit">sfu</div>
-      <div class="status" id="f107Status">Veri bekleniyor</div>
-    </div>
-
-    <div class="card">
-      <h3>Dst</h3>
-      <div class="value" id="dst">--</div>
-      <div class="unit">nT</div>
-      <div class="status" id="dstStatus">Veri bekleniyor</div>
-    </div>
-
-    <div class="card">
-      <h3>Ap</h3>
-      <div class="value">--</div>
-      <div class="unit">nT</div>
-      <div class="status warning">Doğrulanmış Ap veri kaynağı henüz bağlanmadı.</div>
-    </div>
-
-  </div>
-
-  <h2 class="section-title">🧭 İznik Manyetik İstasyonu</h2>
-
-  <div class="grid">
-    <div class="card">
-      <h3>H Bileşeni</h3>
-      <div class="value">--</div>
-      <div class="unit">nT</div>
-      <div class="status warning">Doğrulanmış İznik H verisi bekleniyor.</div>
-    </div>
-
-    <div class="card">
-      <h3>ΔH Değişimi</h3>
-      <div class="value">--</div>
-      <div class="unit">nT</div>
-      <div class="status">H verisi olmadan hesaplanamaz.</div>
-    </div>
-
-    <div class="card">
-      <h3>İyonosferik TEC</h3>
-      <div class="value">--</div>
-      <div class="unit">TECU</div>
-      <div class="status warning">Güvenilir TEC kaynağı henüz bağlanmadı.</div>
-    </div>
-  </div>
-
-  <h2 class="section-title">🌍 Son Depremler</h2>
-  <div class="status" id="quakeStatus">Deprem verisi bekleniyor...</div>
-  <div id="earthquakes"></div>
-
-  <h2 class="section-title">🔔 Alarm ve Sistem Durumu</h2>
   <div class="card">
-    <div id="alarmStatus">Alarm sistemi beklemede.</div>
-    <div class="status" id="lastUpdate">Son kontrol: --</div>
-    <div class="status">Sayfa açıkken veriler 5 dakikada bir yenilenir.</div>
+    <div class="name">Gezegen Kp</div>
+    <div class="value" id="kp">--</div>
+    <div class="status" id="kpStatus">Veri bekleniyor</div>
   </div>
 
-  <footer>
-    Veri kaynakları:
-    <a href="https://www.swpc.noaa.gov/" target="_blank">NOAA SWPC</a> ·
-    <a href="https://earthquake.usgs.gov/" target="_blank">USGS</a>
-    <br>
-    Güncel olmayan veriler canlı ölçüm olarak gösterilmez.
-    <br>
-    Uzay havası ve jeomanyetik değişimler tek başına deprem tahmini yöntemi değildir.
-  </footer>
+  <div class="card">
+    <div class="name">IMF Bz</div>
+    <div class="value" id="bz">--</div>
+    <div class="unit">nT</div>
+    <div class="status" id="bzStatus">Veri bekleniyor</div>
+  </div>
+
+  <div class="card">
+    <div class="name">Güneş Rüzgârı</div>
+    <div class="value" id="speed">--</div>
+    <div class="unit">km/s</div>
+    <div class="status" id="speedStatus">Veri bekleniyor</div>
+  </div>
+
+  <div class="card">
+    <div class="name">F10.7</div>
+    <div class="value" id="f107">--</div>
+    <div class="unit">sfu</div>
+    <div class="status" id="f107Status">Veri bekleniyor</div>
+  </div>
+
+  <div class="card">
+    <div class="name">Dst</div>
+    <div class="value">--</div>
+    <div class="unit">nT</div>
+    <div class="status">Doğrulanmış veri kaynağı bekleniyor</div>
+  </div>
+
+  <div class="card">
+    <div class="name">Ap</div>
+    <div class="value">--</div>
+    <div class="unit">nT</div>
+    <div class="status">Doğrulanmış veri kaynağı bekleniyor</div>
+  </div>
+
+</div>
+
+<h2>🧭 İznik Manyetik İstasyonu</h2>
+
+<div class="grid">
+
+  <div class="card">
+    <div class="name">H Bileşeni</div>
+    <div class="value">--</div>
+    <div class="unit">nT</div>
+    <div class="status">Doğrulanmış istasyon verisi bekleniyor</div>
+  </div>
+
+  <div class="card">
+    <div class="name">ΔH Değişimi</div>
+    <div class="value">--</div>
+    <div class="unit">nT</div>
+    <div class="status">H verisi olmadan hesaplanamaz</div>
+  </div>
+
+  <div class="card">
+    <div class="name">İyonosferik TEC</div>
+    <div class="value">--</div>
+    <div class="status">Doğrulanmış TEC kaynağı bekleniyor</div>
+  </div>
+
+</div>
+
+<h2>🌍 Son Depremler</h2>
+<div class="card">
+  <div id="quakes">Deprem verisi yükleniyor...</div>
+</div>
+
+<h2>🔔 Alarm ve Sistem Durumu</h2>
+<div class="card">
+  <div id="alarmStatus" class="status">Alarm sistemi beklemede.</div>
+  <div id="lastUpdate" class="status">Henüz kontrol yapılmadı.</div>
+  <div id="connection" class="status">Bağlantılar kontrol ediliyor.</div>
+</div>
+
+<footer>
+  Veri kaynakları: NOAA SWPC · USGS<br>
+  Ölçüm zamanı her göstergenin altında belirtilir.<br>
+  Uzay havası ve jeomanyetik değişimler tek başına deprem tahmini yöntemi değildir.
+</footer>
 
 </main>
 
 <script>
+"use strict";
+
 const SOURCES = {
   kp: "https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json",
-  bz: "https://services.swpc.noaa.gov/products/summary/solar-wind-mag-field.json",
-  speed: "https://services.swpc.noaa.gov/products/summary/solar-wind-speed.json",
-  f107: "https://services.swpc.noaa.gov/products/10cm-flux-30-day.json",
-  dst: "https://services.swpc.noaa.gov/products/kyoto-dst.json",
+  mag: "https://services.swpc.noaa.gov/json/rtsw/rtsw_mag_1m.json",
+  wind: "https://services.swpc.noaa.gov/json/rtsw/rtsw_wind_1m.json",
+  f107: "https://services.swpc.noaa.gov/json/f107_cm_flux.json",
   quakes: "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson"
 };
 
-function formatTime(value) {
-  if (!value) return "Zaman bilgisi yok";
+let soundEnabled = false;
+let previousQuakes = new Set();
+let firstQuakeLoad = true;
+let lastKpAlarmRecord = "";
 
-  let normalized = value;
-  if (!normalized.endsWith("Z") && !normalized.includes("+")) {
-    normalized += "Z";
-  }
-
-  const date = new Date(normalized);
-  if (Number.isNaN(date.getTime())) return "Zaman okunamadı";
-
-  return date.toLocaleString("tr-TR", {
-    timeZone: "Europe/Istanbul",
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit"
-  }) + " (TSİ)";
+function show(id, value) {
+  document.getElementById(id).textContent = value;
 }
 
-function setCard(id, statusId, value, unit, time, maxAgeMinutes) {
-  const valueElement = document.getElementById(id);
-  const statusElement = document.getElementById(statusId);
-
-  if (value === null || value === undefined || !Number.isFinite(Number(value))) {
-    valueElement.textContent = "--";
-    statusElement.textContent = "Geçerli ölçüm bulunamadı.";
-    statusElement.className = "status error";
-    return;
-  }
-
-  const date = new Date(
-    time && !time.endsWith("Z") && !time.includes("+") ? time + "Z" : time
-  );
-
-  if (!time || Number.isNaN(date.getTime())) {
-    valueElement.textContent = "--";
-    statusElement.textContent = "Ölçüm zamanı doğrulanamadı.";
-    statusElement.className = "status error";
-    return;
-  }
-
-  const ageMinutes = (Date.now() - date.getTime()) / 60000;
-
-  if (ageMinutes < -10 || ageMinutes > maxAgeMinutes) {
-    valueElement.textContent = "--";
-    statusElement.textContent =
-      "Son kayıt eski veya zamanı geçersiz: " + formatTime(time);
-    statusElement.className = "status warning";
-    return;
-  }
-
-  valueElement.textContent = Number(value).toFixed(2);
-  statusElement.textContent = "Ölçüm: " + formatTime(time);
-  statusElement.className = "status good";
+function setStatus(id, message, good=false) {
+  const el = document.getElementById(id);
+  el.textContent = message;
+  el.className = "status " + (good ? "good" : "");
 }
 
 async function getJSON(url) {
-  const response = await fetch(url, {
-    cache: "no-store"
-  });
-
+  const response = await fetch(url, {cache:"no-store"});
   if (!response.ok) {
     throw new Error("HTTP " + response.status);
   }
-
   return await response.json();
 }
 
-function latestValid(rows, field) {
-  if (!Array.isArray(rows)) return null;
-
-  const valid = rows
-    .filter(row =>
-      row &&
-      row.time_tag &&
-      row[field] !== null &&
-      row[field] !== undefined &&
-      Number.isFinite(Number(row[field]))
-    )
-    .sort((a, b) =>
-      new Date(b.time_tag).getTime() -
-      new Date(a.time_tag).getTime()
-    );
-
-  return valid.length ? valid[0] : null;
+function number(value) {
+  if (value === null || value === undefined || value === "") {
+    return null;
+  }
+  const n = Number(value);
+  return Number.isFinite(n) ? n : null;
 }
 
+function getTime(row) {
+  return row.time_tag || row.time || row.timestamp || "";
+}
+
+function isFresh(row, maxHours) {
+  const t = new Date(getTime(row)).getTime();
+  if (!Number.isFinite(t)) return false;
+
+  const age = (Date.now() - t) / 3600000;
+  return age >= -1 && age <= maxHours;
+}
+
+function latestObject(rows, fieldNames, maxHours) {
+  if (!Array.isArray(rows)) return null;
+
+  const valid = rows.filter(row => {
+    if (!row || !getTime(row)) return false;
+
+    const value = fieldNames
+      .map(field => number(row[field]))
+      .find(value => value !== null);
+
+    return value !== undefined && isFresh(row, maxHours);
+  });
+
+  valid.sort((a,b) =>
+    new Date(getTime(b)) - new Date(getTime(a))
+  );
+
+  return valid[0] || null;
+}
+
+function displayMeasurement(id, statusId, value, row, unit="") {
+  show(id, value + unit);
+  setStatus(
+    statusId,
+    "Ölçüm: " +
+    new Date(getTime(row)).toLocaleString("tr-TR"),
+    true
+  );
+}
+
+function alarm(message) {
+  show("alarmStatus", message);
+
+  if (soundEnabled) {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const oscillator = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      oscillator.connect(gain);
+      gain.connect(ctx.destination);
+      oscillator.frequency.value = 880;
+      gain.gain.value = 0.15;
+
+      oscillator.start();
+      oscillator.stop(ctx.currentTime + 0.4);
+    } catch(e) {
+      console.error("Ses alarmı:", e);
+    }
+  }
+
+  if ("Notification" in window &&
+      Notification.permission === "granted") {
+    new Notification("GeoBanger", {body:message});
+  }
+}
+
+/* Kp: NOAA verisi nesne biçiminde okunur. */
 async function loadKp() {
   try {
     const rows = await getJSON(SOURCES.kp);
-    const record = latestValid(rows, "Kp");
 
-    if (!record) throw new Error("Kp kaydı bulunamadı");
+    if (!Array.isArray(rows)) {
+      throw new Error("Beklenmeyen veri biçimi");
+    }
 
-    setCard("kp", "kpStatus", record.Kp, "", record.time_tag, 600);
-  } catch (error) {
-    document.getElementById("kp").textContent = "--";
-    document.getElementById("kpStatus").textContent =
-      "Kp verisi alınamadı: " + error.message;
-    document.getElementById("kpStatus").className = "status error";
+    const validRows = rows.filter(row =>
+      row &&
+      row.time_tag &&
+      number(row.Kp) !== null
+    );
+
+    validRows.sort((a,b) =>
+      new Date(b.time_tag) - new Date(a.time_tag)
+    );
+
+    const record = validRows[0];
+
+    if (!record || !isFresh(record, 12)) {
+      throw new Error("Son Kp kaydı güncel değil");
+    }
+
+    const kp = number(record.Kp);
+
+    displayMeasurement(
+      "kp",
+      "kpStatus",
+      kp.toFixed(2),
+      record
+    );
+
+    const recordId = record.time_tag + "_" + record.Kp;
+
+    if (kp >= 5 && recordId !== lastKpAlarmRecord) {
+      alarm("Kp değeri 5 veya üzerine çıktı: " + kp);
+      lastKpAlarmRecord = recordId;
+    }
+
+  } catch(e) {
+    show("kp", "--");
+    setStatus("kpStatus", "Kp verisi alınamadı: " + e.message);
+    console.error("Kp hatası:", e);
   }
 }
 
+/* IMF Bz */
 async function loadBz() {
   try {
-    const rows = await getJSON(SOURCES.bz);
-    const record = latestValid(rows, "bz_gsm");
+    const rows = await getJSON(SOURCES.mag);
+    const row = latestObject(rows, ["bz_gsm"], 1);
 
-    if (!record) throw new Error("Bz kaydı bulunamadı");
+    if (!row) throw new Error("Güncel Bz kaydı bulunamadı");
 
-    setCard("bz", "bzStatus", record.bz_gsm, "nT", record.time_tag, 180);
-  } catch (error) {
-    document.getElementById("bz").textContent = "--";
-    document.getElementById("bzStatus").textContent =
-      "Bz verisi alınamadı: " + error.message;
-    document.getElementById("bzStatus").className = "status error";
+    displayMeasurement(
+      "bz",
+      "bzStatus",
+      number(row.bz_gsm).toFixed(1),
+      row
+    );
+
+  } catch(e) {
+    show("bz", "--");
+    setStatus("bzStatus", "Bz alınamadı: " + e.message);
+    console.error("Bz hatası:", e);
   }
 }
 
+/* Güneş rüzgârı hızı */
 async function loadSpeed() {
   try {
-    const rows = await getJSON(SOURCES.speed);
-    const record = latestValid(rows, "proton_speed");
+    const rows = await getJSON(SOURCES.wind);
+    const row = latestObject(rows, ["proton_speed"], 1);
 
-    if (!record) throw new Error("Hız kaydı bulunamadı");
+    if (!row) throw new Error("Güncel hız kaydı bulunamadı");
 
-    setCard(
-      "speed", "speedStatus",
-      record.proton_speed, "km/s",
-      record.time_tag, 180
+    displayMeasurement(
+      "speed",
+      "speedStatus",
+      number(row.proton_speed).toFixed(0),
+      row
     );
-  } catch (error) {
-    document.getElementById("speed").textContent = "--";
-    document.getElementById("speedStatus").textContent =
-      "Hız verisi alınamadı: " + error.message;
-    document.getElementById("speedStatus").className = "status error";
+
+  } catch(e) {
+    show("speed", "--");
+    setStatus("speedStatus", "Hız alınamadı: " + e.message);
+    console.error("Güneş rüzgârı hatası:", e);
   }
 }
 
+/* F10.7 */
 async function loadF107() {
   try {
     const rows = await getJSON(SOURCES.f107);
-    const record = latestValid(rows, "flux");
+    const row = latestObject(rows, ["flux", "f107"], 72);
 
-    if (!record) throw new Error("F10.7 kaydı bulunamadı");
+    if (!row) throw new Error("Güncel F10.7 kaydı bulunamadı");
 
-    setCard(
-      "f107", "f107Status",
-      record.flux, "sfu",
-      record.time_tag, 2880
+    const value = number(row.flux ?? row.f107);
+
+    displayMeasurement(
+      "f107",
+      "f107Status",
+      value.toFixed(1),
+      row
     );
-  } catch (error) {
-    document.getElementById("f107").textContent = "--";
-    document.getElementById("f107Status").textContent =
-      "F10.7 verisi alınamadı: " + error.message;
-    document.getElementById("f107Status").className = "status error";
+
+  } catch(e) {
+    show("f107", "--");
+    setStatus("f107Status", "F10.7 alınamadı: " + e.message);
+    console.error("F10.7 hatası:", e);
   }
 }
 
-async function loadDst() {
-  try {
-    const rows = await getJSON(SOURCES.dst);
-    const record = latestValid(rows, "dst");
-
-    if (!record) throw new Error("Dst kaydı bulunamadı");
-
-    setCard("dst", "dstStatus", record.dst, "nT", record.time_tag, 240);
-  } catch (error) {
-    document.getElementById("dst").textContent = "--";
-    document.getElementById("dstStatus").textContent =
-      "Dst verisi alınamadı: " + error.message;
-    document.getElementById("dstStatus").className = "status error";
-  }
-}
-
-async function loadEarthquakes() {
-  const container = document.getElementById("earthquakes");
-  const status = document.getElementById("quakeStatus");
-
+/* USGS son 24 saat deprem verisi */
+async function loadQuakes() {
   try {
     const data = await getJSON(SOURCES.quakes);
+    const box = document.getElementById("quakes");
 
-    if (!data.features || !data.features.length) {
-      throw new Error("Deprem kaydı bulunamadı");
+    box.replaceChildren();
+
+    if (!data.features || data.features.length === 0) {
+      box.textContent = "Son 24 saatte kayıt bulunamadı.";
+      return;
     }
 
-    container.innerHTML = "";
+    const ids = new Set();
 
-    data.features.slice(0, 20).forEach(item => {
-      const properties = item.properties;
-      const magnitude = properties.mag;
-      const place = properties.place || "Konum bilinmiyor";
-      const date = new Date(properties.time).toLocaleString("tr-TR", {
-        timeZone: "Europe/Istanbul"
-      });
+    data.features.slice(0,15).forEach(q => {
+      const p = q.properties;
+      ids.add(q.id);
 
       const div = document.createElement("div");
       div.className = "quake";
 
-      const strong = document.createElement("strong");
-      strong.textContent = "M" +
-        (magnitude === null ? "?" : Number(magnitude).toFixed(2));
+      div.textContent =
+        "M" + (p.mag ?? "?") +
+        " · " + (p.place || "Konum bilinmiyor") +
+        " · " + new Date(p.time).toLocaleString("tr-TR");
 
-      const description = document.createElement("span");
-      description.textContent = " · " + place + " · " + date;
+      box.appendChild(div);
 
-      div.appendChild(strong);
-      div.appendChild(description);
-      container.appendChild(div);
+      if (!firstQuakeLoad && !previousQuakes.has(q.id)) {
+        alarm("Yeni deprem kaydı: M" + p.mag + " · " + p.place);
+      }
     });
 
-    status.textContent = "USGS: Son 24 saatlik küresel deprem kayıtları.";
-    status.className = "status good";
+    previousQuakes = ids;
+    firstQuakeLoad = false;
 
-  } catch (error) {
-    status.textContent = "Deprem verisi alınamadı: " + error.message;
-    status.className = "status error";
+  } catch(e) {
+    show("quakes", "Deprem verisi alınamadı: " + e.message);
+    console.error("Deprem hatası:", e);
   }
 }
 
+function enableSound() {
+  soundEnabled = true;
+  show("alarmStatus", "Sesli alarm etkin. Sayfa açıkken çalışır.");
+}
+
+async function requestNotifications() {
+  if (!("Notification" in window)) {
+    show("alarmStatus", "Tarayıcı bildirimleri desteklenmiyor.");
+    return;
+  }
+
+  const permission = await Notification.requestPermission();
+
+  show("alarmStatus", "Bildirim izni: " + permission);
+}
+
 async function refreshAll() {
-  document.getElementById("systemStatus").textContent =
-    "Veriler kontrol ediliyor...";
+  show("connection", "Veriler kontrol ediliyor...");
 
   await Promise.allSettled([
     loadKp(),
     loadBz(),
     loadSpeed(),
     loadF107(),
-    loadDst(),
-    loadEarthquakes()
+    loadQuakes()
   ]);
 
-  const now = new Date().toLocaleString("tr-TR", {
-    timeZone: "Europe/Istanbul"
-  });
+  show(
+    "lastUpdate",
+    "Son kontrol: " + new Date().toLocaleString("tr-TR")
+  );
 
-  document.getElementById("lastUpdate").textContent =
-    "Son kontrol: " + now;
-
-  document.getElementById("systemStatus").textContent =
-    "Kontrol tamamlandı.";
+  show("connection", "Kontrol tamamlandı.");
 }
 
 refreshAll();
-setInterval(refreshAll, 5 * 60 * 1000);
-</script>
+setInterval(refreshAll, 60000);
 
+</script>
 </body>
 </html>
